@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ZeroFrameGames | Dead Route</title>
+
+<style>
+
+/* ===================== RESET ===================== */
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial;}
+html,body{background:#050507;color:#fff;overflow-x:hidden;scroll-behavior:smooth;}
+
+/* ===================== CURSOR ===================== */
+.cursor{
+position:fixed;
+width:18px;
+height:18px;
+border-radius:50%;
+background:#ffd000;
+mix-blend-mode:screen;
+transform:translate(-50%,-50%);
+pointer-events:none;
+z-index:9999;
+filter:blur(1px);
+}
+
+/* ===================== BACKGROUND ===================== */
+canvas{
+position:fixed;
+top:0;
+left:0;
+z-index:-1;
+}
+
+/* ===================== NAV ===================== */
+nav{
+position:fixed;
+top:0;
+width:100%;
+display:flex;
+justify-content:space-between;
+padding:18px 40px;
+background:rgba(0,0,0,0.55);
+backdrop-filter:blur(12px);
+z-index:1000;
+border-bottom:1px solid rgba(255,208,0,0.1);
+}
+
+nav h1{
+color:#ffd000;
+letter-spacing:3px;
+font-size:16px;
+}
+
+nav a{
+color:#fff;
+margin-left:20px;
+text-decoration:none;
+opacity:0.6;
+transition:0.3s;
+}
+
+nav a:hover{
+opacity:1;
+color:#ffd000;
+}
+
+/* ===================== HERO ===================== */
+.hero{
+height:100vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+text-align:center;
+position:relative;
+}
+
+.bigZ{
+font-size:220px;
+color:#ffd000;
+text-shadow:0 0 60px #ffd000;
+animation:pulse 2.5s infinite;
+}
+
+@keyframes pulse{
+0%{transform:scale(1);}
+50%{transform:scale(1.1);}
+100%{transform:scale(1);}
+}
+
+.hero h2{
+font-size:42px;
+margin-top:-25px;
+letter-spacing:2px;
+}
+
+.hero p{
+opacity:0.7;
+margin-top:10px;
+}
+
+.btn{
+margin-top:25px;
+padding:14px 32px;
+border:none;
+background:#ffd000;
+color:black;
+font-weight:bold;
+cursor:pointer;
+transition:0.3s;
+}
+
+.btn:hover{
+transform:scale(1.1);
+box-shadow:0 0 30px #ffd000;
+}
+
+/* ===================== SECTIONS ===================== */
+section{
+padding:120px 40px;
+text-align:center;
+}
+
+.hidden{
+opacity:0;
+transform:translateY(60px);
+transition:1s;
+}
+
+.show{
+opacity:1;
+transform:translateY(0);
+}
+
+/* ===================== GAME CARD ===================== */
+.card{
+width:360px;
+margin:auto;
+padding:25px;
+background:#111218;
+border:1px solid #222;
+border-radius:12px;
+transition:0.4s;
+}
+
+.card:hover{
+transform:translateY(-12px) scale(1.04);
+border-color:#ffd000;
+box-shadow:0 0 35px rgba(255,208,0,0.25);
+}
+
+/* ===================== GRID ===================== */
+.grid{
+display:flex;
+flex-wrap:wrap;
+justify-content:center;
+gap:20px;
+}
+
+/* ===================== FEATURE BOX ===================== */
+.feature{
+width:280px;
+padding:20px;
+background:#0f1015;
+border-left:3px solid #ffd000;
+margin:auto;
+}
+
+/* ===================== TRAILER ===================== */
+.trailer{
+width:80%;
+margin:auto;
+padding:40px;
+background:#0c0d12;
+border-radius:10px;
+border:1px solid #222;
+}
+
+/* ===================== FOOTER ===================== */
+footer{
+padding:40px;
+text-align:center;
+opacity:0.5;
+border-top:1px solid rgba(255,208,0,0.1);
+}
+
+/* ===================== TITLE GLOW ===================== */
+.glow{
+text-shadow:0 0 25px #ffd000;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="cursor"></div>
+<canvas id="bg"></canvas>
+
+<!-- NAV -->
+<nav>
+<h1>ZEROFRAEMGAMES</h1>
+<div>
+<a href="#game">Dead Route</a>
+<a href="#features">Features</a>
+<a href="#world">World</a>
+<a href="#about">About</a>
+</div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+<div class="bigZ">Z</div>
+<h2 class="glow">ZeroFrameGames</h2>
+<p>A cinematic driving survival experience</p>
+<button class="btn" onclick="scrollToSection('game')">ENTER DEAD ROUTE</button>
+</div>
+
+<!-- GAME -->
+<section id="game" class="hidden">
+<h2 class="glow">DEAD ROUTE</h2>
+
+<div class="card">
+<h3>Overview</h3>
+<p>
+Dead Route is a realistic driving survival simulation where every road is unpredictable.
+Traffic AI, weather system, fuel management and immersive sound design create a living world.
+</p>
+</div>
+</section>
+
+<!-- FEATURES -->
+<section id="features" class="hidden">
+<h2 class="glow">Core Features</h2>
+
+<div class="grid">
+
+<div class="feature">
+<h3>🚗 Physics Engine</h3>
+<p>Realistic car handling with weight, friction and suspension simulation.</p>
+</div>
+
+<div class="feature">
+<h3>🚦 Traffic AI</h3>
+<p>Dynamic vehicles with decision-based behavior system.</p>
+</div>
+
+<div class="feature">
+<h3>🌧 Weather System</h3>
+<p>Rain, fog, night cycles affecting visibility and driving difficulty.</p>
+</div>
+
+</div>
+</section>
+
+<!-- WORLD -->
+<section id="world" class="hidden">
+<h2 class="glow">Game World</h2>
+
+<div class="trailer">
+<p>
+Dead Route takes place in a massive interconnected highway system with cities, rural roads,
+abandoned routes and dynamic events that happen randomly while driving.
+</p>
+</div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="hidden">
+<h2 class="glow">About ZeroFrameGames</h2>
+
+<div class="card">
+<p>
+We are an independent game studio focused on creating immersive, high-quality simulation experiences.
+Dead Route is our flagship project designed to push realism in mobile and PC driving games.
+</p>
+</div>
+</section>
+
+<footer>
+© 2026 ZeroFrameGames — All rights reserved
+</footer>
+
+<script>
+
+/* ===================== CURSOR ===================== */
+const cursor=document.querySelector(".cursor");
+document.addEventListener("mousemove",(e)=>{
+cursor.style.left=e.clientX+"px";
+cursor.style.top=e.clientY+"px";
+});
+
+/* ===================== SCROLL REVEAL ===================== */
+const hidden=document.querySelectorAll(".hidden");
+
+window.addEventListener("scroll",()=>{
+hidden.forEach(el=>{
+if(el.getBoundingClientRect().top<window.innerHeight-100){
+el.classList.add("show");
+}
+});
+});
+
+/* ===================== SCROLL FUNCTION ===================== */
+function scrollToSection(id){
+document.getElementById(id).scrollIntoView({behavior:"smooth"});
+}
+
+/* ===================== PARTICLES ===================== */
+const canvas=document.getElementById("bg");
+const ctx=canvas.getContext("2d");
+
+canvas.width=innerWidth;
+canvas.height=innerHeight;
+
+let particles=[];
+
+for(let i=0;i<150;i++){
+particles.push({
+x:Math.random()*canvas.width,
+y:Math.random()*canvas.height,
+r:Math.random()*2,
+dx:(Math.random()-0.5),
+dy:(Math.random()-0.5)
+});
+}
+
+function animate(){
+ctx.clearRect(0,0,canvas.width,canvas.height);
+
+for(let p of particles){
+ctx.beginPath();
+ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+ctx.fillStyle="#ffd000";
+ctx.fill();
+
+p.x+=p.dx;
+p.y+=p.dy;
+
+if(p.x<0||p.x>canvas.width)p.dx*=-1;
+if(p.y<0||p.y>canvas.height)p.dy*=-1;
+}
+
+requestAnimationFrame(animate);
+}
+animate();
+
+/* ===================== RESIZE ===================== */
+window.addEventListener("resize",()=>{
+canvas.width=innerWidth;
+canvas.height=innerHeight;
+});
+
+/* ===================== HERO EFFECT ===================== */
+setInterval(()=>{
+document.querySelector(".bigZ").style.transform=
+`scale(${1+Math.random()*0.1})`;
+},600);
+
+</script>
+
+</body>
+</html>
